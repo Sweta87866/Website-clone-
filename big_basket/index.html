@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BigBasket Clone</title>
+
+    <!-- <link rel="stylesheet" href="style.css"> -->
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+    }
+
+    /* Header */
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #84c225;
+      color: #fff;
+      padding: 15px 50px;
+    }
+
+    .logo h2 {
+      font-size: 32px;
+    }
+
+    .search input {
+      width: 450px;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .header-icons a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 18px;
+    }
+
+    /* Navigation */
+
+    nav {
+      background: white;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #84c225;
+    }
+
+    /* Banner */
+
+    .banner {
+      background: linear-gradient(to right, #84c225, #4caf50);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .banner h1 {
+      font-size: 50px;
+    }
+
+    .banner p {
+      font-size: 24px;
+      margin: 20px 0;
+    }
+
+    .banner button {
+      padding: 15px 35px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #4caf50;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .banner button:hover {
+      background: #333;
+      color: white;
+    }
+
+    /* Categories */
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .category {
+      background: white;
+      text-align: center;
+      padding: 25px;
+      border-radius: 10px;
+      font-size: 40px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .category h3 {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .category:hover {
+      transform: translateY(-8px);
+    }
+
+    /* Products */
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+    }
+
+    .card h3 {
+      margin: 15px 0;
+    }
+
+    .price {
+      color: #4caf50;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .card button {
+      margin: 20px;
+      padding: 12px 20px;
+      background: #84c225;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .card button:hover {
+      background: #4caf50;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #222;
+      color: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 40px;
+      margin-top: 40px;
+    }
+
+    footer h3,
+    footer h4 {
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      margin: 6px 0;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .search input {
+        width: 100%;
+      }
+
+      nav {
+        flex-wrap: wrap;
+      }
+
+      .banner h1 {
+        font-size: 35px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+    }
+  </style>
+
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <h2>bigbasket</h2>
+      </div>
+
+      <div class="search">
+        <input
+          type="text"
+          id="searchBox"
+          placeholder="Search for Fruits, Vegetables, Grocery..."
+        />
+      </div>
+
+      <div class="header-icons">
+        <a href="#"><i class="fa-regular fa-user"></i> Login</a>
+        <a href="#"
+          ><i class="fa-solid fa-cart-shopping"></i> Cart (<span id="cartCount"
+            >0</span
+          >)
+        </a>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Fruits</a>
+      <a href="#">Vegetables</a>
+      <a href="#">Bakery</a>
+      <a href="#">Dairy</a>
+      <a href="#">Beverages</a>
+      <a href="#">Snacks</a>
+    </nav>
+
+    <!-- Banner -->
+
+    <section class="banner">
+      <h1>Fresh Grocery Delivered</h1>
+
+      <p>Up to 50% OFF on Daily Essentials</p>
+
+      <button id="shopNow">Shop Now</button>
+    </section>
+
+    <!-- Categories -->
+
+    <section class="categories">
+      <div class="category">
+        🥬
+        <h3>Vegetables</h3>
+      </div>
+
+      <div class="category">
+        🍎
+        <h3>Fruits</h3>
+      </div>
+
+      <div class="category">
+        🥛
+        <h3>Dairy</h3>
+      </div>
+
+      <div class="category">
+        🍞
+        <h3>Bakery</h3>
+      </div>
+
+      <div class="category">
+        🥤
+        <h3>Beverages</h3>
+      </div>
+
+      <div class="category">
+        🍪
+        <h3>Snacks</h3>
+      </div>
+    </section>
+
+    <!-- Products -->
+
+    <section class="products">
+      <div class="card">
+        <img src="https://via.placeholder.com/220x180" alt="Apple" />
+
+        <h3>Fresh Apple</h3>
+
+        <p class="price">₹120 / kg</p>
+
+        <button class="cartBtn">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/220x180" alt="Milk" />
+
+        <h3>Amul Milk</h3>
+
+        <p class="price">₹35</p>
+
+        <button class="cartBtn">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/220x180" alt="Bread" />
+
+        <h3>Brown Bread</h3>
+
+        <p class="price">₹45</p>
+
+        <button class="cartBtn">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/220x180" alt="Juice" />
+
+        <h3>Orange Juice</h3>
+
+        <p class="price">₹90</p>
+
+        <button class="cartBtn">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/220x180" alt="Tomato" />
+
+        <h3>Tomato</h3>
+
+        <p class="price">₹40 / kg</p>
+
+        <button class="cartBtn">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/220x180" alt="Potato" />
+
+        <h3>Potato</h3>
+
+        <p class="price">₹30 / kg</p>
+
+        <button class="cartBtn">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/220x180" alt="Rice" />
+
+        <h3>Basmati Rice</h3>
+
+        <p class="price">₹450 / 5kg</p>
+
+        <button class="cartBtn">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/220x180" alt="Eggs" />
+
+        <h3>Farm Eggs</h3>
+
+        <p class="price">₹80 / Dozen</p>
+
+        <button class="cartBtn">Add to Cart</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+      <div>
+        <h3>bigbasket</h3>
+
+        <p>Fresh Groceries at Your Doorstep.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+
+        <p>About</p>
+        <p>Contact</p>
+        <p>Offers</p>
+      </div>
+
+      <div>
+        <h4>Customer Care</h4>
+
+        <p>Help Center</p>
+        <p>Track Order</p>
+        <p>Returns</p>
+      </div>
+    </footer>
+
+    <script>
+      // Cart Counter
+
+      let cart = 0;
+
+      const cartCount = document.getElementById("cartCount");
+
+      const buttons = document.querySelectorAll(".cartBtn");
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          cart++;
+
+          cartCount.innerText = cart;
+
+          alert("Product Added to Cart");
+        });
+      });
+
+      // Search
+
+      const search = document.getElementById("searchBox");
+
+      search.addEventListener("keyup", function () {
+        let value = search.value.toLowerCase();
+
+        const cards = document.querySelectorAll(".card");
+
+        cards.forEach(function (card) {
+          let product = card.querySelector("h3").innerText.toLowerCase();
+
+          if (product.includes(value)) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+
+      // Shop Now Button
+
+      document.getElementById("shopNow").addEventListener("click", function () {
+        window.scrollTo({
+          top: 600,
+
+          behavior: "smooth",
+        });
+      });
+
+      // Category Click
+
+      const category = document.querySelectorAll(".category");
+
+      category.forEach(function (item) {
+        item.addEventListener("click", function () {
+          alert(item.innerText + " Category");
+        });
+      });
+
+      // Card Hover Effect
+
+      const cards = document.querySelectorAll(".card");
+
+      cards.forEach(function (card) {
+        card.addEventListener("mouseenter", function () {
+          card.style.transform = "scale(1.05)";
+        });
+
+        card.addEventListener("mouseleave", function () {
+          card.style.transform = "scale(1)";
+        });
+      });
+    </script>
+  </body>
+</html>
